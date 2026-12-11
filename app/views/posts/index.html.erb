@@ -1,0 +1,47 @@
+<h1>投稿一覧</h1>
+
+<% if notice.present? %>
+  <p style="color: green;"><%= notice %></p>
+<% end %>
+
+<p><%= link_to "新規投稿", new_post_path %></p>
+<p><%= link_to "マイページへ戻る", mypage_path %></p>
+
+<hr>
+
+<% if @posts.any? %>
+
+  <% @posts.each do |post| %>
+
+    <div>
+
+      <h2>
+        <%= link_to post.title, post_path(post) %>
+      </h2>
+
+      <p>投稿者：<%= post.user.name %></p>
+
+      <p><%= post.content %></p>
+
+      <% if post.image.attached? %>
+        <%= image_tag post.image,
+            size: "300x300",
+            style: "object-fit: contain;" %>
+      <% end %>
+
+      <p>
+        投稿日時：
+        <%= post.created_at.strftime("%Y/%m/%d %H:%M") %>
+      </p>
+
+    </div>
+
+    <hr>
+
+  <% end %>
+
+<% else %>
+
+  <p>まだ投稿がありません。</p>
+
+<% end %>

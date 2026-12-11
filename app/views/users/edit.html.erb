@@ -1,0 +1,57 @@
+<h1>ユーザ編集</h1>
+
+<% if @user.errors.any? %>
+  <div style="color: red;">
+    <ul>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @user,
+              url: profile_path,
+              method: :patch,
+              local: true,
+              multipart: true do |f| %>
+
+  <div>
+    <%= f.label :name, "名前" %><br>
+    <%= f.text_field :name,
+        maxlength: 20,
+        required: true %>
+  </div>
+
+  <br>
+
+  <div>
+    <p>現在のアイコン</p>
+
+    <% if @user.icon.attached? %>
+      <%= image_tag @user.icon,
+          size: "300x300",
+          style: "object-fit: contain;" %>
+    <% else %>
+      <%= image_tag "NoImage.png",
+          size: "300x300",
+          style: "object-fit: contain;" %>
+    <% end %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.label :icon, "アイコン画像" %><br>
+    <%= f.file_field :icon, accept: "image/*" %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.submit "更新" %>
+  </div>
+
+<% end %>
+
+<p><%= link_to "マイページへ戻る", mypage_path %></p>
